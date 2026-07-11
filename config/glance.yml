@@ -1,0 +1,1015 @@
+
+theme:
+  background-color: 240 13 14
+  primary-color: 51 33 68
+  negative-color: 358 100 68
+  contrast-multiplier: 1.2
+
+
+
+pages:
+  - name: Home
+
+    # head-widgets:
+
+    #   - type: markets
+    #     hide-header: true
+    #     markets:
+    #       - symbol: SPY
+    #         name: S&P 500
+    #       - symbol: BTC-USD
+    #         name: Bitcoin
+    #       - symbol: NVDA
+    #         name: NVIDIA
+    #       - symbol: AAPL
+    #         name: Apple
+    #       - symbol: MSFT
+    #         name: Microsoft
+
+
+    columns:
+
+      - size: small
+        widgets:
+
+          - type: calendar
+            first-day-of-week: monday
+
+
+          - type: monitor
+            title: Proxmox
+            cache: 1m
+            sites:
+              - title: Proxmox Local
+                url: http://192.168.0.96:8006/
+                icon: mdi:server
+                allow-insecure: true
+              # - title: Proxmox Public
+              #   url: http://proxmox.ryujin.fans/
+              #   icon: mdi:server
+              #   allow-insecure: true
+
+          - type: docker-containers
+            title: Docker Containers
+            hide-by-default: true
+            running-only: false
+
+            containers:
+
+              forgejo-iran:
+                name: Forgejo Iran
+                description: Forgejo Git Service
+                url: https://g.ryujin.fans
+                icon: si:forgejo
+                hide: false
+
+
+              nginx_app_1:
+                name: Nginx Proxy Manager
+                description: Reverse Proxy Manager
+                url: https://nginx.ryujin.fans
+                icon: si:nginx
+                hide: false
+
+
+              navidrome:
+                name: Navidrome
+                description: Music Streaming Server
+                url: http://danial-t400.local:4533
+                icon: mdi:music
+                hide: false
+
+
+
+      - size: full
+        widgets:
+
+          # - type: rss
+          #   title: Hacker News
+          #   limit: 10
+          #   feeds:
+          #     - url: https://hnrss.org/frontpage
+
+
+          - type: bookmarks
+            title: Services
+            groups:
+
+              - title: Infrastructure
+                color: 220 70 55
+                same-tab: false
+
+                links:
+
+                  - title: Proxmox Local
+                    url: http://192.168.0.96:8006/
+                    icon: mdi:server
+
+
+                  - title: Proxmox Public
+                    url: http://proxmox.ryujin.fans/
+                    icon: mdi:server-network
+
+
+                  - title: Portainer Local
+                    url: http://danial-t400.local:9000/
+                    icon: si:portainer
+
+
+                  - title: Portainer Remote
+                    url: https://portainer.ryujin.fans/
+                    icon: si:portainer
+
+
+                  - title: Beszel Local
+                    url: http://danial-t400.local:8090/
+                    icon: mdi:monitor-dashboard
+
+
+                  - title: Beszel Public
+                    url: https://beszel.ryujin.fans/
+                    icon: mdi:monitor-dashboard
+
+
+                  - title: Nginx Proxy Manager Local
+                    url: http://danial-t400.local:81/
+                    icon: si:nginx
+
+
+                  - title: Nginx Proxy Manager Public
+                    url: https://nginx.ryujin.fans/
+                    icon: si:nginx
+
+
+              - title: Development
+                color: 140 65 45
+
+                links:
+
+                  - title: Forgejo
+                    url: https://g.ryujin.fans/danial2026
+                    icon: si:forgejo
+
+
+                  - title: Todo Planka
+                    url: https://p.danials.site/
+                    icon: mdi:clipboard-list
+
+
+                  - title: ChatGPT
+                    url: https://chatgpt.com/
+                    icon: si:openai
+
+
+                  - title: DeepSeek
+                    url: https://chat.deepseek.com/
+                    icon: si:deepseek
+
+
+                  - title: Grok
+                    url: https://grok.com/
+                    icon: si:x
+
+
+                  - title: Figlet Generator
+                    url: https://inbrowser.app/tools/ascii-art-generator/
+                    icon: mdi:draw
+
+
+
+              - title: Sites & Media
+                color: 310 60 55
+
+                links:
+
+                  - title: Ghost Admin
+                    url: https://ghost.ryujin.fans/ghost/
+                    icon: si:ghost
+
+
+                  - title: Ghost Blog
+                    url: https://ghost.ryujin.fans
+                    icon: si:ghost
+
+
+                  - title: Personal Site
+                    url: https://danial.ryujin.fans/
+                    icon: mdi:web
+
+
+                  - title: Patient Logs
+                    url: https://xn--cckzc7a7i.ryujin.fans/patient-app/
+                    icon: mdi:clipboard-text
+
+
+                  - title: Navidrome Local
+                    url: http://danial-t400.local:4533/
+                    icon: mdi:music
+
+
+                  - title: Navidrome Remote
+                    url: http://m.danials.site/
+                    icon: mdi:music
+
+
+
+      - size: small
+        widgets:
+
+
+          - type: html
+            title: My Accounts
+            source: |
+              <style>
+                .account-card {
+                  text-align: center;
+                  padding: 8px;
+                }
+
+                .account-avatar {
+                  width: 110px;
+                  height: 110px;
+                  border-radius: 50%;
+                  object-fit: cover;
+                  border: 2px solid rgba(255,255,255,0.15);
+                  margin: 0 auto 12px auto;
+                  display: block;
+                }
+
+                .account-name {
+                  font-size: 20px;
+                  font-weight: 600;
+                  margin-bottom: 4px;
+                }
+
+                .account-desc {
+                  opacity: 0.65;
+                  font-size: 13px;
+                  margin-bottom: 18px;
+                }
+
+                .account-links {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                }
+
+                .account-links a {
+                  display: block;
+                  padding: 10px 14px;
+                  border-radius: 12px;
+                  background: rgba(255,255,255,0.06);
+                  color: inherit;
+                  text-decoration: none;
+                  font-size: 14px;
+                  transition: all .2s ease;
+                }
+
+                .account-links a:hover {
+                  background: rgba(255,255,255,0.14);
+                  transform: translateY(-1px);
+                }
+              </style>
+
+              <div class="account-card">
+
+                <img class="account-avatar"
+                     src="https://github.com/danial2026.png">
+
+                <div class="account-name">
+                  Danial
+                </div>
+
+                <div class="account-desc">
+                  Developer · Homelab · Open Source
+                </div>
+
+                <div class="account-links">
+
+                  <a href="https://danials.org/" target="_blank">
+                    Personal Website
+                  </a>
+
+                  <a href="https://github.com/danial2026" target="_blank">
+                    GitHub
+                  </a>
+
+                  <a href="https://www.linkedin.com/in/danial-mohammadzadeh/" target="_blank">
+                    LinkedIn
+                  </a>
+
+                  <a href="https://x.com/utsubyononeko" target="_blank">
+                    X / Twitter
+                  </a>
+
+                </div>
+
+              </div>
+
+
+          # - type: rss
+          #   title: Docker News
+          #   limit: 5
+          #   feeds:
+          #     - url: https://www.docker.com/blog/feed/
+
+
+          # - type: rss
+          #   title: GitHub Changelog
+          #   limit: 5
+          #   feeds:
+          #     - url: https://github.blog/changelog/feed/
+
+  - name: Bookmarks
+
+    columns:
+
+      - size: full
+        widgets:
+
+          - type: search
+            autofocus: true
+            new-tab: true
+            search-engine: https://www.google.co.jp/search?q={QUERY}&hl=ja
+
+          - type: bookmarks
+            groups:
+
+              - title: Development
+                color: 210 70 55
+
+                links:
+                  - title: GitHub
+                    url: https://github.com
+                    icon: si:github
+
+                  - title: Stack Overflow
+                    url: https://stackoverflow.com
+                    icon: si:stackoverflow
+
+                  - title: Hugging Face
+                    url: https://huggingface.co
+                    icon: si:huggingface
+
+                  - title: Docker Hub
+                    url: https://hub.docker.com
+                    icon: si:docker
+
+                  - title: Google Developers
+                    url: https://developers.google.com
+                    icon: si:google
+
+                  - title: Cloudflare Dashboard
+                    url: https://dash.cloudflare.com
+                    icon: si:cloudflare
+
+                  - title: Flutter
+                    url: https://flutter.dev
+                    icon: si:flutter
+
+                  - title: PyPI
+                    url: https://pypi.org
+                    icon: si:python
+
+                  - title: Real Python
+                    url: https://realpython.com
+                    icon: si:python
+
+                  - title: Mermaid
+                    url: https://mermaid.js.org
+                    icon: si:mermaid
+
+              - title: AI
+                color: 280 70 55
+
+                links:
+                  - title: Hugging Face
+                    url: https://huggingface.co
+                    icon: si:huggingface
+
+                  - title: Stability AI
+                    url: https://stability.ai
+                    icon: si:stabilityai
+
+                  - title: Tensor.Art
+                    url: https://tensor.art
+                    icon: mdi:palette
+
+                  - title: CivitAI
+                    url: https://civitai.com
+                    icon: mdi:robot
+
+                  - title: Analytics Vidhya
+                    url: https://www.analyticsvidhya.com
+                    icon: mdi:brain
+
+              - title: Social
+                color: 330 70 55
+
+                links:
+                  - title: Reddit
+                    url: https://reddit.com
+                    icon: si:reddit
+
+                  - title: LinkedIn
+                    url: https://linkedin.com
+                    icon: si:linkedin
+
+                  - title: X
+                    url: https://x.com
+                    icon: si:x
+
+                  - title: Instagram
+                    url: https://instagram.com
+                    icon: si:instagram
+
+                  - title: TikTok
+                    url: https://tiktok.com
+                    icon: si:tiktok
+
+                  - title: Discord
+                    url: https://discord.com
+                    icon: si:discord
+
+              - title: Video & Streaming
+                color: 10 80 55
+
+                links:
+                  - title: YouTube
+                    url: https://youtube.com
+                    icon: si:youtube
+
+                  - title: Twitch
+                    url: https://twitch.tv
+                    icon: si:twitch
+
+                  - title: Spotify
+                    url: https://open.spotify.com
+                    icon: si:spotify
+
+                  - title: SoundCloud
+                    url: https://soundcloud.com
+                    icon: si:soundcloud
+
+              - title: Learning
+                color: 150 60 45
+
+                links:
+                  - title: Medium
+                    url: https://medium.com
+                    icon: si:medium
+
+                  - title: Dev.to
+                    url: https://dev.to
+                    icon: si:devdotto
+
+                  - title: ByteByteGo
+                    url: https://blog.bytebytego.com
+                    icon: mdi:book-open-page-variant
+
+                  - title: Baeldung
+                    url: https://www.baeldung.com
+                    icon: mdi:school
+
+                  - title: GeeksForGeeks
+                    url: https://www.geeksforgeeks.org
+                    icon: mdi:code-tags
+
+                  - title: Hacker News
+                    url: https://news.ycombinator.com
+                    icon: si:ycombinator
+
+              - title: Design
+                color: 35 80 55
+
+                links:
+                  - title: Figma
+                    url: https://figma.com
+                    icon: si:figma
+
+                  - title: Dribbble
+                    url: https://dribbble.com
+                    icon: si:dribbble
+
+                  - title: Behance
+                    url: https://behance.net
+                    icon: si:behance
+
+                  - title: Freepik
+                    url: https://freepik.com
+                    icon: si:freepik
+
+                  - title: Sketchfab
+                    url: https://sketchfab.com
+                    icon: si:sketchfab
+
+              - title: Utilities
+                color: 190 60 55
+
+                links:
+                  - title: Google Translate
+                    url: https://translate.google.com
+                    icon: si:googletranslate
+
+                  - title: DuckDuckGo
+                    url: https://duckduckgo.com
+                    icon: si:duckduckgo
+
+                  - title: Archive.org
+                    url: https://archive.org
+                    icon: mdi:archive
+
+                  - title: Wikipedia
+                    url: https://en.wikipedia.org
+                    icon: si:wikipedia
+
+                  - title: Google Drive
+                    url: https://drive.google.com
+                    icon: si:googledrive
+
+                  - title: Gmail
+                    url: https://mail.google.com
+                    icon: si:gmail
+
+              - title: Additional Social
+                color: 330 70 55
+                same-tab: false
+                links:
+                  - title: Tumblr
+                    url: https://www.tumblr.com
+                    icon: si:tumblr
+                  - title: Quora
+                    url: https://www.quora.com
+                    icon: si:quora
+                  - title: Product Hunt
+                    url: https://www.producthunt.com
+                    icon: si:producthunt
+                  - title: DeviantArt
+                    url: https://www.deviantart.com
+                    icon: si:deviantart
+                  - title: Pinterest
+                    url: https://uk.pinterest.com
+                    icon: si:pinterest
+                  - title: Cara
+                    url: https://cara.app
+                    icon: mdi:camera
+                  - title: Bluesky
+                    url: https://bsky.app
+                    icon: mdi:cloud
+                  - title: Letterboxd
+                    url: https://letterboxd.com
+                    icon: si:letterboxd
+                  - title: 5ch
+                    url: https://5ch.net
+                    icon: mdi:forum
+                  - title: Naver
+                    url: https://www.naver.com
+                    icon: si:naver
+                  - title: Gravatar
+                    url: https://gravatar.com
+                    icon: si:gravatar
+                  - title: Note
+                    url: https://note.com
+                    icon: mdi:note-edit
+
+              - title: More Video & Streaming
+                color: 10 80 55
+                same-tab: false
+                links:
+                  - title: Kick
+                    url: https://kick.com
+                    icon: mdi:play-circle
+                  - title: Niconico
+                    url: https://www.nicovideo.jp
+                    icon: si:niconico
+                  - title: Niconico Live
+                    url: https://live.nicovideo.jp
+                    icon: si:niconico
+                  - title: TwitCasting
+                    url: https://twitcasting.tv
+                    icon: mdi:broadcast
+                  - title: TwitCasting EN
+                    url: https://en.twitcasting.tv
+                    icon: mdi:broadcast
+                  - title: The Flixer TV
+                    url: https://theflixertv.to
+                    icon: mdi:movie-open
+                  - title: Aparat
+                    url: https://www.aparat.com
+                    icon: mdi:play-box
+                  - title: DailyMotion
+                    url: https://www.dailymotion.com
+                    icon: si:dailymotion
+                  - title: Bilibili
+                    url: https://www.bilibili.tv
+                    icon: si:bilibili
+                  - title: Rumble
+                    url: https://rumble.com
+                    icon: si:rumble
+                  - title: Viva TV
+                    url: https://www.vivatv.cc
+                    icon: mdi:television
+                  - title: Piped
+                    url: https://piped.mha.fi
+                    icon: mdi:pipe
+                  - title: Whowatch
+                    url: https://whowatch.tv
+                    icon: mdi:eye-circle
+                  - title: WorldCams
+                    url: https://worldcams.tv
+                    icon: mdi:webcam
+                  - title: Skyline Webcams
+                    url: https://www.skylinewebcams.com
+                    icon: mdi:webcam
+
+              - title: Anime, Manga & Comics
+                color: 310 60 55
+                same-tab: false
+                links:
+                  - title: Nyaa.si
+                    url: https://nyaa.si
+                    icon: mdi:cat
+                  - title: Archive of Our Own
+                    url: https://archiveofourown.org
+                    icon: mdi:book-open-variant
+                  - title: MangaDex
+                    url: https://mangadex.org
+                    icon: mdi:book-open
+                  - title: ReadAllComics
+                    url: https://readallcomics.com
+                    icon: mdi:book-open-variant
+                  - title: AsianFanfics
+                    url: https://www.asianfanfics.com
+                    icon: mdi:book-heart
+                  - title: FanProse
+                    url: https://fanprose.com
+                    icon: mdi:feather
+
+              - title: Shopping & Classifieds
+                color: 40 80 55
+                same-tab: false
+                links:
+                  - title: Digikala
+                    url: https://www.digikala.com
+                    icon: mdi:shopping
+                  - title: Divar
+                    url: https://divar.ir
+                    icon: mdi:truck-delivery
+                  - title: Amazon
+                    url: https://www.amazon.com
+                    icon: si:amazon
+                  - title: Emalls
+                    url: https://emalls.ir
+                    icon: mdi:cart
+                  - title: MediaFire
+                    url: https://www.mediafire.com
+                    icon: si:mediafire
+                  - title: Mega
+                    url: https://mega.nz
+                    icon: si:mega
+                  - title: eShop ECA
+                    url: https://eshop.eca.ir
+                    icon: mdi:store
+                  - title: Iran Module
+                    url: https://www.iran-module.ir
+                    icon: mdi:electron-framework
+                  - title: PixelG
+                    url: https://pixelg.ir
+                    icon: mdi:palette
+                  - title: The Cafe Robot
+                    url: https://thecaferobot.com
+                    icon: mdi:robot
+                  - title: OLX
+                    url: https://www.olx.ua
+                    icon: si:olx
+
+              - title: Cloud & Infrastructure
+                color: 190 60 55
+                same-tab: false
+                links:
+                  - title: Cloudflare One
+                    url: https://one.dash.cloudflare.com
+                    icon: si:cloudflare
+                  - title: Cloudflare Community
+                    url: https://community.cloudflare.com
+                    icon: si:cloudflare
+                  - title: Cloudflare Developers
+                    url: https://developers.cloudflare.com
+                    icon: si:cloudflare
+                  - title: Azure
+                    url: https://azure.microsoft.com
+                    icon: si:azure
+                  - title: Google Cloud Console
+                    url: https://console.cloud.google.com
+                    icon: si:googlecloud
+                  - title: DigitalOcean
+                    url: https://www.digitalocean.com
+                    icon: si:digitalocean
+                  - title: Linode
+                    url: https://www.linode.com
+                    icon: si:linode
+                  - title: Nginx Docs
+                    url: https://docs.nginx.com
+                    icon: si:nginx
+
+              - title: Additional Development
+                color: 140 65 45
+                same-tab: false
+                links:
+                  - title: Codecademy
+                    url: https://www.codecademy.com
+                    icon: si:codecademy
+                  - title: Kaggle
+                    url: https://www.kaggle.com
+                    icon: si:kaggle
+                  - title: GitLab
+                    url: https://gitlab.com
+                    icon: si:gitlab
+                  - title: Ask Ubuntu
+                    url: https://askubuntu.com
+                    icon: si:ubuntu
+                  - title: Server Fault
+                    url: https://serverfault.com
+                    icon: mdi:server
+                  - title: Super User
+                    url: https://superuser.com
+                    icon: mdi:account-tie
+                  - title: DevPost
+                    url: https://devpost.com
+                    icon: mdi:code-tags
+                  - title: Learn to Cloud
+                    url: https://learntocloud.guide
+                    icon: mdi:cloud
+                  - title: OpenSource.com
+                    url: https://opensource.com
+                    icon: mdi:open-source-initiative
+                  - title: ItsFOSS
+                    url: https://itsfoss.com
+                    icon: mdi:linux
+                  - title: Tecmint
+                    url: https://www.tecmint.com
+                    icon: mdi:linux
+                  - title: MakeUseOf
+                    url: https://www.makeuseof.com
+                    icon: mdi:lightbulb
+                  - title: LinuxHint
+                    url: https://linuxhint.com
+                    icon: mdi:linux
+                  - title: KDnuggets
+                    url: https://www.kdnuggets.com
+                    icon: mdi:chart-line
+                  - title: PiMyLifeUp
+                    url: https://pimylifeup.com
+                    icon: mdi:raspberry-pi
+                  - title: Hackster.io
+                    url: https://www.hackster.io
+                    icon: mdi:code-tags
+                  - title: Cisco
+                    url: https://www.cisco.com
+                    icon: si:cisco
+                  - title: Spring.io
+                    url: https://spring.io
+                    icon: si:spring
+                  - title: GrapheneOS
+                    url: https://grapheneos.org
+                    icon: mdi:shield-check
+                  - title: LineageOS Wiki
+                    url: https://wiki.lineageos.org
+                    icon: mdi:phone-in-talk
+                  - title: Kali Linux
+                    url: https://www.kali.org
+                    icon: si:kali
+                  - title: Wokwi
+                    url: https://wokwi.com
+                    icon: mdi:chip
+                  - title: Cockatrice
+                    url: https://cockatrice.github.io
+                    icon: mdi:gamepad-variant
+                  - title: Git.ir
+                    url: https://git.ir
+                    icon: mdi:git
+
+              - title: Learning & Reference
+                color: 150 60 45
+                same-tab: false
+                links:
+                  - title: Instructables
+                    url: https://www.instructables.com
+                    icon: si:instructables
+                  - title: Tofugu
+                    url: https://www.tofugu.com
+                    icon: mdi:translate
+                  - title: Skillshare
+                    url: https://www.skillshare.com
+                    icon: si:skillshare
+                  - title: Toptal
+                    url: https://www.toptal.com
+                    icon: si:toptal
+                  - title: Towards Data Science
+                    url: https://towardsdatascience.com
+                    icon: mdi:chart-bell-curve
+                  - title: HackerNoon
+                    url: https://hackernoon.com
+                    icon: mdi:typewriter
+                  - title: Infosec Writeups
+                    url: https://infosecwriteups.com
+                    icon: mdi:shield-lock
+                  - title: System Design Codex
+                    url: https://newsletter.systemdesigncodex.com
+                    icon: mdi:book-open-variant
+                  - title: SQLite Tutorial
+                    url: https://www.sqlitetutorial.net
+                    icon: mdi:database
+                  - title: LearnOpenCV
+                    url: https://www.learnopencv.com
+                    icon: mdi:face-recognition
+                  - title: PythonImageSearch
+                    url: https://www.pyimagesearch.com
+                    icon: mdi:camera
+                  - title: LearnDataAnalysis
+                    url: https://learndataanalysis.org
+                    icon: mdi:chart-bar
+                  - title: Wired
+                    url: https://www.wired.com
+                    icon: si:wired
+                  - title: NY Times
+                    url: https://www.nytimes.com
+                    icon: si:nytimes
+                  - title: PC Mag
+                    url: https://www.pcmag.com
+                    icon: si:pcmag
+                  - title: Red House Spice
+                    url: https://redhousespice.com
+                    icon: mdi:rice
+                  - title: Omnivore's Cookbook
+                    url: https://omnivorescookbook.com
+                    icon: mdi:book-cook
+                  - title: My Secret Japan
+                    url: https://mysecretjapan.com
+                    icon: mdi:japan
+                  - title: Yokai
+                    url: https://yokai.com
+                    icon: mdi:ghost
+                  - title: Faradars
+                    url: https://faradars.org
+                    icon: mdi:school
+                  - title: Virgool
+                    url: https://virgool.io
+                    icon: mdi:pencil
+
+              - title: Jobs & Career
+                color: 210 70 55
+                same-tab: false
+                links:
+                  - title: Indeed
+                    url: https://www.indeed.com
+                    icon: si:indeed
+                  - title: Upwork
+                    url: https://www.upwork.com
+                    icon: si:upwork
+                  - title: Relocation Jobs
+                    url: https://relocationjobs.org
+                    icon: mdi:briefcase
+                  - title: Startup Jobs
+                    url: https://startup.jobs
+                    icon: mdi:rocket
+                  - title: TechJobWall
+                    url: https://techjobwall.com
+                    icon: mdi:card-search
+                  - title: Tokyo Dev
+                    url: https://www.tokyodev.com
+                    icon: mdi:code-tags
+                  - title: Japan Dev
+                    url: https://japan-dev.com
+                    icon: mdi:code-tags
+                  - title: Jobinja
+                    url: https://jobinja.ir
+                    icon: mdi:briefcase
+                  - title: Dastyar
+                    url: https://dastyar.io
+                    icon: mdi:handshake
+
+              - title: Japanese
+                color: 300 60 55
+                same-tab: false
+                links:
+                  - title: Niconico JK
+                    url: https://jk.nicovideo.jp
+                    icon: si:niconico
+                  - title: Qiita
+                    url: https://qiita.com
+                    icon: mdi:code-tags
+                  - title: LivePocket
+                    url: https://t.livepocket.jp
+                    icon: mdi:ticket
+                  - title: e+
+                    url: https://eplus.jp
+                    icon: mdi:ticket-outline
+                  - title: ALC
+                    url: https://eow.alc.co.jp
+                    icon: mdi:translate
+                  - title: NHK
+                    url: https://www3.nhk.or.jp
+                    icon: si:nhk
+                  - title: ISORoot
+                    url: https://www.isoroot.jp
+                    icon: mdi:server
+                  - title: The TV
+                    url: https://thetv.jp
+                    icon: mdi:television
+                  - title: Fuji School
+                    url: https://fuji-school.square.site
+                    icon: mdi:store
+
+              - title: Iranian Sites
+                color: 40 80 55
+                same-tab: false
+                links:
+                  - title: Esam
+                    url: https://esam.ir
+                    icon: mdi:web
+                  - title: P30Download
+                    url: https://p30download.com
+                    icon: mdi:download
+                  - title: HamyarWP
+                    url: https://hamyarwp.com
+                    icon: mdi:wordpress
+                  - title: AbzarWP
+                    url: https://abzarwp.com
+                    icon: mdi:wordpress
+                  - title: Flerbo
+                    url: https://flerbo.ir
+                    icon: mdi:shopping-outline
+                  - title: Ava Electronic
+                    url: https://avaelectronic.ir
+                    icon: mdi:flash
+                  - title: Electronic724
+                    url: https://www.electronic724.com
+                    icon: mdi:cart
+                  - title: Fattah Gallery
+                    url: https://fattahgallery.com
+                    icon: mdi:image
+                  - title: Daneshjo Kit
+                    url: https://daneshjookit.com
+                    icon: mdi:book
+                  - title: JackBlack
+                    url: https://jackblack.ir
+                    icon: mdi:code-tags
+                  - title: Danials Site
+                    url: https://danials.site
+                    icon: mdi:web
+                  - title: Liara Docs
+                    url: https://docs.liara.ir
+                    icon: mdi:cloud
+                  - title: Hub Iran Server
+                    url: https://hub.iranserver.com
+                    icon: mdi:server
+                  - title: OperaVPS
+                    url: https://operavps.com
+                    icon: mdi:server
+
+              - title: Finance & Crypto
+                color: 45 85 55
+                same-tab: false
+                links:
+                  - title: KuCoin
+                    url: https://www.kucoin.com
+                    icon: si:kucoin
+                  - title: Polymarket
+                    url: https://polymarket.com
+                    icon: mdi:chart-line
+                  - title: PancakeSwap
+                    url: https://pancakeswap.finance
+                    icon: mdi:swap-horizontal
+
+              - title: Gaming
+                color: 160 60 55
+                same-tab: false
+                links:
+                  - title: Steam Store
+                    url: https://store.steampowered.com
+                    icon: si:steam
+                  - title: Minecraft Wiki
+                    url: https://minecraft.gamepedia.com
+                    icon: mdi:book-open
+                  - title: Zenless Zone Zero
+                    url: https://zenless.hoyoverse.com
+                    icon: mdi:lightning-bolt
+
+              - title: Self-Hosted & Homelab
+                color: 190 60 55
+                same-tab: false
+                links:
+                  - title: Navidrome
+                    url: https://www.navidrome.org
+                    icon: mdi:music
+                  - title: Jellyfin
+                    url: https://jellyfin.org
+                    icon: mdi:play-circle
+                  - title: Focalboard
+                    url: https://www.focalboard.com
+                    icon: mdi:clipboard-list
+                  - title: Heimdall
+                    url: https://heimdall.danials.space
+                    icon: mdi:shield-home
+
