@@ -44,7 +44,7 @@ pages:
                 url: http://192.168.0.96:8006/
                 icon: mdi:server
                 allow-insecure: true
-              # - title: Proxmox Public
+              # - title: Proxmox Remote
               #   url: http://proxmox.ryujin.fans/
               #   icon: mdi:server
               #   allow-insecure: true
@@ -106,7 +106,7 @@ pages:
                     icon: mdi:server
 
 
-                  - title: Proxmox Public
+                  - title: Proxmox Remote
                     url: http://proxmox.ryujin.fans/
                     icon: mdi:server-network
 
@@ -126,7 +126,7 @@ pages:
                     icon: mdi:monitor-dashboard
 
 
-                  - title: Beszel Public
+                  - title: Beszel Remote
                     url: https://beszel.ryujin.fans/
                     icon: mdi:monitor-dashboard
 
@@ -136,9 +136,24 @@ pages:
                     icon: si:nginx
 
 
-                  - title: Nginx Proxy Manager Public
+                  - title: Nginx Proxy Manager Remote
                     url: https://nginx.ryujin.fans/
                     icon: si:nginx
+
+
+                  - title: Pingvin Share
+                    url: https://share.ryujin.fans/
+                    icon: mdi:share-variant
+
+
+                  - title: MailFlow Local
+                    url: http://192.168.0.229:380/
+                    icon: mdi:email-sync
+
+
+                  - title: MailFlow Remote
+                    url: https://mailflow.ryujin.fans/
+                    icon: mdi:email-sync
 
 
               - title: Development
@@ -151,9 +166,34 @@ pages:
                     icon: si:forgejo
 
 
-                  - title: Todo Planka
-                    url: https://p.danials.site/
+                  - title: Planka Tasks
+                    url: https://p.ryujin.fans/
                     icon: mdi:clipboard-list
+
+
+                  - title: 9Router Local (Cherry)
+                    url: http://cherry.local:20128/
+                    icon: mdi:router-network
+
+
+                  - title: 9Router Local (Momo)
+                    url: http://momo.local:20128/
+                    icon: mdi:router-network
+
+
+                  - title: 9Router Remote
+                    url: https://9r.ryujin.fans/
+                    icon: mdi:router-network
+
+
+                  - title: iranRouter
+                    url: https://iranrouter.net/
+                    icon: mdi:router-wireless
+
+
+                  - title: SearXNG
+                    url: https://search.ryujin.fans/
+                    icon: mdi:search-web
 
 
                   - title: ChatGPT
@@ -169,6 +209,21 @@ pages:
                   - title: Grok
                     url: https://grok.com/
                     icon: si:x
+
+
+                  - title: DΛN-0
+                    url: https://chatbot.ryujin.fans/
+                    icon: mdi:chat-processing
+
+
+                  - title: Farsi STT Local
+                    url: http://192.168.0.229:8071/
+                    icon: mdi:account-voice
+
+
+                  - title: SetYab Admin
+                    url: https://api.setyabapp.ir/api/v1/admin/
+                    icon: mdi:console
 
 
                   - title: Figlet Generator
@@ -197,11 +252,6 @@ pages:
                     icon: mdi:web
 
 
-                  - title: Patient Logs
-                    url: https://xn--cckzc7a7i.ryujin.fans/patient-app/
-                    icon: mdi:clipboard-text
-
-
                   - title: Navidrome Local
                     url: http://danial-t400.local:4533/
                     icon: mdi:music
@@ -211,6 +261,25 @@ pages:
                     url: http://m.danials.site/
                     icon: mdi:music
 
+
+                  - title: MyTube Local
+                    url: http://192.168.0.229:8082/
+                    icon: mdi:youtube-tv
+
+
+                  - title: The Lounge Local
+                    url: http://danial-t400.local:9004/
+                    icon: mdi:forum
+
+
+                  - title: The Lounge Remote
+                    url: https://thelounge.ryujin.fans/
+                    icon: mdi:forum
+
+
+                  - title: Hermes Local
+                    url: http://cherry.local:9119/
+                    icon: mdi:robot
 
 
       - size: small
